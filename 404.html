@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en-MY">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page not found | Marico Business Services Sdn. Bhd.</title>
+    <meta name="description" content="The requested page could not be found.">
+    <meta name="theme-color" content="">
+    <script>
+        // GitHub Pages serves this file at any depth, so resolve paths from the site root.
+        (function () {
+            var root = /\.github\.io$/.test(location.hostname) ? "/" + location.pathname.split("/")[1] + "/" : "/";
+            if (/\.html?\/$/.test(root)) root = "/";
+            if (/\/404(\.html)?$/.test(location.pathname)) root = location.pathname.replace(/404(\.html)?$/, "");
+            document.write('<base href="' + root + '">' +
+                '<link rel="icon" href="favicon/favicon.ico">' +
+                '<link rel="stylesheet" href="css/style.css">' +
+                '<script type="module" src="js/main.js"><\/script>');
+        })();
+    </script>
+    <meta name="robots" content="noindex">
+    <script>if (location.protocol === "file:") document.documentElement.classList.add("is-file");</script>
+</head>
+<body data-page="404.html">
+    <noscript>This website needs JavaScript to show its navigation and contact details.</noscript>
+    <header data-component="header"></header>
+
+    <main id="main">
+        <section class="section not-found">
+            <div class="container">
+                <h1>Page not found</h1>
+                <p>The page may have moved, or the address may be mistyped.</p>
+                <div class="button-row">
+                    <a class="button button-primary" href="index.html">Go to the homepage</a>
+                    <a class="button button-outline" href="contact.html">Contact us</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer data-component="footer"></footer>
+</body>
+</html>

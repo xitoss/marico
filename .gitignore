@@ -1,0 +1,5 @@
+ref_data/
+.vscode/
+.DS_Store
+Thumbs.db
+preview_server.py
