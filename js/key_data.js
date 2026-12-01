@@ -154,15 +154,61 @@ export const MARICO_DATA = {
             initials: "RS",
             position: "HR & Administration Manager",
             secondaryPosition: "Authorised company representative",
-            appointed: "",
+            appointed: "1 Sept 2026",
             shareholding: "",
             description: "Responsible for day-to-day administration.",
             focus: [],
             photo: "",
             featured: false,
-            email: "",
-            tel: ""
+            email: "rubbeny@maricobusiness.com",
+            tel: "+60 12-212 3451"
+        },
+        {
+            name: "Ismail Hossain",
+            honorific: "",
+            initials: "IS",
+            position: "Operation Manager",
+            secondaryPosition: "",
+            appointed: "1 Sept 2026",
+            shareholding: "",
+            description: "Responsible for day-to-day operations.",
+            focus: ["Growth", "Consistency", "Opportunities"],
+            photo: "media/corporate/ismail.webp",
+            featured: false,
+            email: "ismail@maricobusiness.com",
+            tel: "+60 12-376 8443"
+        },
+        {
+            name: "Md Muniruzzaman",
+            honorific: "",
+            initials: "MNR",
+            position: "Head of Purchase",
+            secondaryPosition: "",
+            appointed: "1 Sept 2026",
+            shareholding: "",
+            description: "Responsible for purchase of goods.",
+            focus: [],
+            photo: "media/corporate/monir.webp",
+            featured: false,
+            email: "sales@maricobusiness.com",
+            tel: "+60 11-2447 6789"
+        },
+        {
+            name: "Ustad Azmee Abdurrahman",
+            honorific: "",
+            initials: "AZ",
+            position: "Head of Business",
+            secondaryPosition: "",
+            appointed: "1 Sept 2026",
+            shareholding: "",
+            description: "Responsible for business and development.",
+            focus: [],
+            photo: "media/corporate/azmee.webp",
+            featured: false,
+            email: "sales@maricobusiness.com",
+            tel: "+60 19-957 0717"
         }
+
     ],
 
     businessPillars: [

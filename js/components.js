@@ -202,17 +202,30 @@ export function personnel(el) {
     el.className = "people";
     el.innerHTML = D.employees.map((p) => {
         const photo = p.photo && D.display.personnelPhotos;
-        return `
-        <article class="person${p.featured ? " person-featured" : ""}${photo ? " has-photo" : ""}" data-reveal>
-            ${photo ? `<img class="person-photo" src="${p.photo}" alt="Portrait of ${esc(p.name)}" width="800" height="920" loading="lazy">`
-                    : `<span class="person-initials" aria-hidden="true">${esc(p.initials)}</span>`}
-            <div class="person-body">
-                <h3>${esc([p.honorific, p.name].filter(Boolean).join(" "))}</h3>
-                <p class="person-role">${[p.position, p.secondaryPosition].filter(Boolean).map(esc).join("<br>")}</p>
+        const name = `<h3>${esc([p.honorific, p.name].filter(Boolean).join(" "))}</h3>
+                <p class="person-role">${[p.position, p.secondaryPosition].filter(Boolean).map(esc).join("<br>")}</p>`;
+        const details = `
                 ${p.description ? `<p>${esc(p.description)}</p>` : ""}
                 ${p.focus.length ? `<p class="person-focus-label">Leadership focus</p>${list(p.focus)}` : ""}
                 ${personMeta(p)}
-                ${personContact(p)}
+                ${personContact(p)}`;
+        const initials = `<span class="person-avatar person-initials" aria-hidden="true">${esc(p.initials)}</span>`;
+        // Featured people get a large portrait; everyone else a fixed-size round avatar.
+        if (p.featured) return `
+        <article class="person person-featured${photo ? " has-photo" : ""}" data-reveal>
+            ${photo ? `<img class="person-photo" src="${p.photo}" alt="Portrait of ${esc(p.name)}" width="800" height="920" loading="lazy">` : ""}
+            <div class="person-body">
+                ${photo ? "" : initials}
+                ${name}${details}
+            </div>
+        </article>`;
+        return `
+        <article class="person" data-reveal>
+            <div class="person-head">
+                ${photo ? `<img class="person-avatar" src="${p.photo}" alt="Portrait of ${esc(p.name)}" width="88" height="88" loading="lazy">` : initials}
+                <div>${name}</div>
+            </div>
+            <div class="person-body">${details}
             </div>
         </article>`;
     }).join("");

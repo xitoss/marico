@@ -297,7 +297,13 @@ figure figcaption { margin-top: 0.7rem; font-size: var(--size-small); color: var
 .people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--layout-grid-gap); }
 .person { display: flex; flex-direction: column; background: var(--color-background); border: 1px solid var(--color-border); }
 .person-body { padding: 1.5rem; }
-.person-initials { display: grid; place-items: center; width: 4rem; height: 4rem; margin: 1.5rem 0 0 1.5rem; background: var(--color-primary); color: var(--color-accent-light); font-family: var(--type-heading-font); font-size: 1.25rem; font-weight: 600; }
+.person-head { display: flex; align-items: center; gap: 1.1rem; padding: 1.5rem 1.5rem 0; }
+.person-head > div { min-width: 0; }
+.person-head h3 { overflow-wrap: break-word; }
+.person-head .person-role { margin-bottom: 0; }
+.person-avatar { flex: none; width: 5.5rem; height: 5.5rem; border-radius: 50%; border: 3px solid var(--color-background); box-shadow: 0 0 0 2px var(--color-accent); object-fit: cover; object-position: 50% 5%; background: var(--color-surface); }
+.person-initials { display: grid; place-items: center; background: var(--color-primary); color: var(--color-accent-light); font-family: var(--type-heading-font); font-size: 1.5rem; font-weight: 600; }
+.person-featured .person-initials { margin-bottom: 1.25rem; }
 .person-role { margin: 0.25rem 0 0.9rem; font-weight: 600; line-height: 1.4; color: var(--color-accent-dark); }
 .person-meta { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--color-border); font-size: var(--size-small); color: var(--color-muted); }
 .person-focus-label { margin: 1.25rem 0 0.3rem; font-weight: 650; color: var(--color-primary); }
