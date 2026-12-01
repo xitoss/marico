@@ -48,14 +48,22 @@ const flagOrIcon = (m) => m.flag
 
 /* ---------- Page furniture ---------- */
 
+// Transparent emblem plus live text, so the logo works on light and dark surfaces.
+function logo({ registration = false, lazy = false } = {}) {
+    const { name, shortName, registrationNo } = D.company;
+    const legal = name.startsWith(shortName) ? name.slice(shortName.length).trim() : name;
+    return `<img src="${D.company.logo}" alt="" width="232" height="400"${lazy ? ' loading="lazy"' : ""}>
+        <span class="logo-text" aria-hidden="true"><span class="logo-name">${esc(shortName)}</span><span class="logo-legal">${esc(legal)}</span>${registration ? `<span class="logo-reg">Reg. No. ${esc(registrationNo)}</span>` : ""}</span>`;
+}
+
 export function header(el) {
     const page = currentPage();
     el.className = "site-header";
     el.innerHTML = `
         <a class="skip-link" href="#main">Skip to content</a>
         <div class="container header-inner">
-            <a class="brand" href="index.html" aria-label="${esc(D.company.name)}: home">
-                <img src="${D.company.logo}" alt="" width="469" height="203">
+            <a class="brand logo" href="index.html" aria-label="${esc(D.company.name)}: home">
+                ${logo({ registration: true })}
             </a>
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
                 <span class="nav-toggle-open">${icon("menu")}</span><span class="nav-toggle-close">${icon("close")}</span>
@@ -76,7 +84,7 @@ export function footer(el) {
     el.innerHTML = `
         <div class="container footer-grid">
             <div class="footer-brand">
-                <a class="logo-plate" href="index.html" aria-label="${esc(D.company.name)}: home"><img src="${D.company.logo}" alt="" width="469" height="203" loading="lazy"></a>
+                <a class="logo logo-dark" href="index.html" aria-label="${esc(D.company.name)}: home">${logo({ lazy: true })}</a>
                 <p>${esc(D.company.summary)}</p>
                 ${socials.length ? `<ul class="footer-social">${socials.map(([k, url]) => `<li><a href="${esc(url)}" rel="noopener" target="_blank">${esc(k)}</a></li>`).join("")}</ul>` : ""}
             </div>

@@ -39,7 +39,7 @@ export const MARICO_DATA = {
         headquarters: "Kuala Lumpur, Malaysia",
         tagline: "Connecting Markets. Building Opportunities. Delivering Solutions.",
         summary: "A Malaysia-based diversified business services company working across trading, general consultancy and cleaning services.",
-        logo: "media/logo/marico-logo.webp"
+        logo: "media/logo/marico-emblem.webp"
     },
 
     contact: {
