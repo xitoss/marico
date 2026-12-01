@@ -21,6 +21,7 @@ js/design_tokens.js       colours, fonts, sizes, spacing, animation
 js/components.js          shared header, footer, cards, diagrams, form
 js/icons.js               SVG icon set
 js/main.js                start-up, navigation, animation, form handling
+resources/                PDF files listed in the footer
 media/                    logo, photographs, map, flags, fonts, CREDITS.md
 favicon/                  browser and home-screen icons
 sitemap.xml, robots.txt, .nojekyll
@@ -43,6 +44,10 @@ Edit `js/key_data.js`, save and reload. Empty strings hide the field.
 | Online store links | `salesChannels[].url` |
 | Social media links | `socialLinks` |
 | Show or hide Corporate sections | `display` |
+
+### Footer resources
+
+Add or remove PDF files in `resources/`. The footer menu follows on the next deployment, and `company_profile.pdf` is shown as "Company Profile". This needs the **GitHub Actions** source in section 7: the workflow writes the file list, and branch deployment does not.
 
 ### Addresses
 

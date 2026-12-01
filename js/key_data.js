@@ -44,7 +44,7 @@ export const MARICO_DATA = {
 
     contact: {
         telephone: "+603 6211 5903",
-        whatsapp: "+60 11-2376 6789",
+        whatsapp: "+60 11-2447 6789",
         email: "hello@maricobusiness.com",
         website: "www.maricobusiness.com",
         businessHours: "Monday to Friday, 8:00 AM to 5:00 PM",

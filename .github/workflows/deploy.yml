@@ -27,6 +27,13 @@ jobs:
           mkdir _site
           cp *.html sitemap.xml robots.txt .nojekyll _site/
           cp -r css js media favicon _site/
+      - name: Publish PDF resources and list them for the footer
+        run: |
+          mkdir -p resources _site/resources
+          find resources -maxdepth 1 -type f -iname '*.pdf' -exec cp {} _site/resources/ \;
+          find _site/resources -type f -exec basename {} \; | sort | jq -R . | jq -s . > "$RUNNER_TEMP/index.json"
+          mv "$RUNNER_TEMP/index.json" _site/resources/index.json
+          cat _site/resources/index.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

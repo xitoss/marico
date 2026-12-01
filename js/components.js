@@ -77,6 +77,34 @@ export function header(el) {
         </div>`;
 }
 
+/* PDF names in /resources. The deployment workflow writes index.json. Local
+   preview servers have no index.json, so their folder listing is read instead. */
+async function resourceFiles() {
+    const isPdf = (name) => typeof name === "string" && /\.pdf$/i.test(name);
+    const get = (url) => fetch(url, { cache: "no-cache" }).catch(() => ({ ok: false }));
+    let names = [];
+    const index = await get("resources/index.json");
+    if (index.ok) names = await index.json();
+    else if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+        const listing = await get("resources/");
+        if (listing.ok) {
+            const doc = new DOMParser().parseFromString(await listing.text(), "text/html");
+            names = [...doc.querySelectorAll("a[href]")].map((a) => decodeURIComponent(a.getAttribute("href").split(/[?#]/)[0].split(/[\\/]/).pop()));
+        }
+    }
+    return [...new Set(names.filter(isPdf))].sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
+}
+
+// company_profile.pdf -> Company Profile
+const resourceTitle = (file) => file.replace(/\.pdf$/i, "").replace(/[_-]+/g, " ").trim().replace(/(^|\s)\S/g, (c) => c.toUpperCase());
+
+async function fillResources(section) {
+    const files = await resourceFiles();
+    section.querySelector("ul").innerHTML = files.map((f) =>
+        `<li><a href="resources/${esc(encodeURIComponent(f))}" type="application/pdf" target="_blank" rel="noopener">${esc(resourceTitle(f))}<span class="visually-hidden"> (PDF, opens in a new tab)</span></a></li>`).join("");
+    section.hidden = !files.length;
+}
+
 export function footer(el) {
     const c = D.contact;
     const socials = Object.entries(D.socialLinks).filter(([, url]) => url);
@@ -92,10 +120,10 @@ export function footer(el) {
                 <h2>Pages</h2>
                 <ul>${NAV.map((n) => `<li><a href="${n.href}">${esc(n.label)}</a></li>`).join("")}</ul>
             </nav>
-            <div>
-                <h2>Business pillars</h2>
-                <ul>${D.businessPillars.map((p) => `<li>${esc(p.title)}<span class="note">MSIC ${esc(p.msic)}</span></li>`).join("")}</ul>
-            </div>
+            <nav class="footer-resources" aria-label="Resources" hidden>
+                <h2>Resources</h2>
+                <ul></ul>
+            </nav>
             <div>
                 <h2>Contact</h2>
                 <ul>
@@ -111,6 +139,7 @@ export function footer(el) {
             <p>© ${new Date().getFullYear()} ${esc(D.company.name)}</p>
             <p>Registration no. ${esc(D.company.registrationNo)}</p>
         </div>`;
+    fillResources(el.querySelector(".footer-resources")).catch((e) => console.warn("Resources list unavailable", e));
 }
 
 export function breadcrumbs(el) {
