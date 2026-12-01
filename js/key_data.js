@@ -158,7 +158,7 @@ export const MARICO_DATA = {
             shareholding: "",
             description: "Responsible for day-to-day administration.",
             focus: [],
-            photo: "",
+            photo: "media/corporate/rubby.webp",
             featured: false,
             email: "rubbeny@maricobusiness.com",
             tel: "+60 12-212 3451"
